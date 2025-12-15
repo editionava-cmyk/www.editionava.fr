@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Édition AVA - Maison d'Édition Science-Fiction, Fantasy, Thriller</title>
+    <meta name="description" content="Édition AVA, maison d'édition indépendante spécialisée en science-fiction, fantasy et thriller. Découvrez nos univers littéraires uniques.">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --noir-profond: #0a0c10;
+            --noir-carte: #12151c;
+            --bleu-nuit: #0d1a2d;
+            --bleu-stellaire: #1a3a5c;
+            --teal-ava: #0d6d6e;
+            --teal-dark: #094d4e;
+            --teal-light: #0f8a8b;
+            --or-antique: #c9a227;
+            --or-clair: #e8d48b;
+            --blanc-creme: #f4f1ea;
+            --gris-texte: #9ca3af;
+            --violet-fantasy: #8b5cf6;
+            --rouge-thriller: #dc2626;
+            --bleu-sf: #0ea5e9;
+            --vert-roman: #10b981;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--noir-profond);
+            color: var(--blanc-creme);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(10, 12, 16, 0.98) 0%, rgba(10, 12, 16, 0.8) 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(13, 109, 110, 0.2);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            filter: brightness(0) invert(1);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            filter: brightness(0) saturate(100%) invert(36%) sepia(82%) saturate(395%) hue-rotate(131deg) brightness(92%) contrast(92%);
+        }
+
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gris-texte);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--teal-ava), var(--or-antique));
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover { color: var(--blanc-creme); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--blanc-creme);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 2rem 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(13, 109, 110, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(13, 26, 45, 0.6) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(13, 109, 110, 0.15) 0%, transparent 40%);
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .stars::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 
+                100px 50px 0 rgba(255,255,255,0.8),
+                200px 150px 0 rgba(255,255,255,0.6),
+                300px 80px 0 rgba(255,255,255,0.4),
+                400px 200px 0 rgba(255,255,255,0.7),
+                500px 100px 0 rgba(255,255,255,0.5),
+                600px 250px 0 rgba(255,255,255,0.6),
+                700px 50px 0 rgba(255,255,255,0.4),
+                800px 180px 0 rgba(255,255,255,0.8),
+                150px 300px 0 rgba(255,255,255,0.6),
+                350px 350px 0 rgba(255,255,255,0.8),
+                550px 380px 0 rgba(255,255,255,0.7),
+                750px 350px 0 rgba(255,255,255,0.4),
+                950px 400px 0 rgba(255,255,255,0.5);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-content { max-width: 900px; text-align: center; position: relative; z-index: 2; }
+
+        .hero-logo {
+            width: 150px;
+            margin-bottom: 2rem;
+            filter: brightness(0) invert(1);
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(13, 109, 110, 0.2);
+            border: 1px solid var(--teal-ava);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--teal-light);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.1s backwards;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--teal-light), var(--or-antique));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--gris-texte);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s backwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--teal-ava), var(--teal-light));
+            color: var(--blanc-creme);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(13, 109, 110, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--blanc-creme);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--or-antique);
+            color: var(--or-antique);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        section { padding: 100px 2rem; position: relative; }
+
+        .section-header { text-align: center; margin-bottom: 4rem; }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--teal-light);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal-ava), var(--or-antique));
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--gris-texte);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Collections Section */
+        .collections {
+            background: linear-gradient(180deg, var(--noir-profond) 0%, var(--bleu-nuit) 50%, var(--noir-profond) 100%);
+        }
+
+        .collections-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .collection-card {
+            background: var(--noir-carte);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--collection-color);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .collection-card:hover::before { transform: scaleX(1); }
+
+        .collection-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--collection-color);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .collection-card.sf { --collection-color: var(--bleu-sf); }
+        .collection-card.fantasy { --collection-color: var(--violet-fantasy); }
+        .collection-card.thriller { --collection-color: var(--rouge-thriller); }
+        .collection-card.roman { --collection-color: var(--vert-roman); }
+
+        .collection-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--collection-color);
+        }
+
+        .collection-icon i { font-size: 2rem; color: var(--collection-color); }
+
+        .collection-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--blanc-creme);
+        }
+
+        .collection-card p { color: var(--gris-texte); font-size: 0.95rem; margin-bottom: 1rem; }
+
+        .collection-count {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--collection-color);
+        }
+
+        /* Catalogue Section */
+        .catalogue {
+            background: linear-gradient(180deg, var(--noir-profond) 0%, var(--bleu-nuit) 100%);
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 2rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--gris-texte);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: linear-gradient(135deg, var(--teal-dark), var(--teal-ava));
+            border-color: var(--teal-ava);
+            color: var(--blanc-creme);
+        }
+
+        .tab-btn[data-category="sf"]:hover, .tab-btn[data-category="sf"].active {
+            background: linear-gradient(135deg, #0369a1, var(--bleu-sf));
+            border-color: var(--bleu-sf);
+        }
+
+        .tab-btn[data-category="fantasy"]:hover, .tab-btn[data-category="fantasy"].active {
+            background: linear-gradient(135deg, #6d28d9, var(--violet-fantasy));
+            border-color: var(--violet-fantasy);
+        }
+
+        .tab-btn[data-category="thriller"]:hover, .tab-btn[data-category="thriller"].active {
+            background: linear-gradient(135deg, #991b1b, var(--rouge-thriller));
+            border-color: var(--rouge-thriller);
+        }
+
+        .tab-btn[data-category="roman"]:hover, .tab-btn[data-category="roman"].active {
+            background: linear-gradient(135deg, #047857, var(--vert-roman));
+            border-color: var(--vert-roman);
+        }
+
+        .books-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .book-card {
+            background: var(--noir-carte);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .book-card[data-category="sf"]:hover { border-color: rgba(14, 165, 233, 0.5); }
+        .book-card[data-category="thriller"]:hover { border-color: rgba(220, 38, 38, 0.5); }
+        .book-card[data-category="roman"]:hover { border-color: rgba(16, 185, 129, 0.5); }
+
+        .book-image { position: relative; overflow: hidden; aspect-ratio: 2/3; }
+
+        .book-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .book-card:hover .book-image img { transform: scale(1.05); }
+
+        .book-category-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.4rem 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .book-category-badge.sf { border: 1px solid var(--bleu-sf); color: var(--bleu-sf); }
+        .book-category-badge.thriller { border: 1px solid var(--rouge-thriller); color: var(--rouge-thriller); }
+        .book-category-badge.roman { border: 1px solid var(--vert-roman); color: var(--vert-roman); }
+
+        .book-info { padding: 1.5rem; }
+
+        .book-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--blanc-creme);
+        }
+
+        .book-author { font-size: 0.9rem; color: var(--teal-light); margin-bottom: 1rem; }
+
+        .book-description {
+            color: var(--gris-texte);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .book-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .book-price { font-size: 1.3rem; font-weight: 700; color: var(--or-antique); }
+
+        .book-links { display: flex; gap: 0.5rem; }
+
+        .book-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--gris-texte);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .book-link:hover {
+            background: var(--teal-ava);
+            border-color: var(--teal-ava);
+            color: var(--blanc-creme);
+        }
+
+        .book-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .book-placeholder.sf { background: linear-gradient(135deg, #0c4a6e 0%, var(--bleu-sf) 50%, #0369a1 100%); }
+        .book-placeholder.thriller { background: linear-gradient(135deg, #7f1d1d 0%, var(--rouge-thriller) 50%, #991b1b 100%); }
+        .book-placeholder.roman { background: linear-gradient(135deg, #064e3b 0%, var(--vert-roman) 50%, #047857 100%); }
+
+        .book-placeholder i { font-size: 3rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem; }
+        .book-placeholder span { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255, 255, 255, 0.7); }
+
+        /* About Section */
+        .about { background: var(--noir-profond); }
+
+        .about-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content p { color: var(--gris-texte); margin-bottom: 1.5rem; font-size: 1.05rem; }
+
+        .about-content p:first-of-type::first-letter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            float: left;
+            line-height: 0.8;
+            margin-right: 0.5rem;
+            color: var(--teal-ava);
+        }
+
+        .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--teal-light);
+        }
+
+        .stat-label { font-size: 0.85rem; color: var(--gris-texte); text-transform: uppercase; letter-spacing: 1px; }
+
+        .about-image { position: relative; }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(13, 109, 110, 0.2), transparent);
+            z-index: 1;
+        }
+
+        .about-image img { width: 100%; height: 500px; object-fit: cover; }
+
+        .floating-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: linear-gradient(135deg, var(--teal-ava), var(--teal-light));
+            color: var(--blanc-creme);
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 20px 40px rgba(13, 109, 110, 0.3);
+            z-index: 2;
+        }
+
+        /* Contact Section */
+        .contact { background: linear-gradient(180deg, var(--noir-profond) 0%, var(--bleu-nuit) 100%); }
+
+        .contact-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .contact-info { padding: 2rem; }
+        .contact-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 1.5rem; }
+
+        .contact-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(13, 109, 110, 0.2);
+            border: 1px solid rgba(13, 109, 110, 0.4);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i { color: var(--teal-light); font-size: 1.2rem; }
+        .contact-details h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+        .contact-details p, .contact-details a { color: var(--gris-texte); font-size: 0.95rem; text-decoration: none; }
+        .contact-details a:hover { color: var(--teal-light); }
+
+        .social-links { display: flex; gap: 1rem; margin-top: 2rem; }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gris-texte);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--teal-ava);
+            border-color: var(--teal-ava);
+            color: var(--blanc-creme);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--noir-carte);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--gris-texte); }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--blanc-creme);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--teal-ava);
+            background: rgba(13, 109, 110, 0.1);
+        }
+
+        .form-group textarea { min-height: 150px; resize: vertical; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--teal-ava), var(--teal-light));
+            color: var(--blanc-creme);
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(13, 109, 110, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--noir-carte);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand { max-width: 300px; }
+        .footer-logo { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .footer-logo img { height: 60px; filter: brightness(0) invert(1); }
+        .footer-brand p { color: var(--gris-texte); font-size: 0.95rem; line-height: 1.7; }
+
+        .footer-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--blanc-creme);
+        }
+
+        .footer-section ul { list-style: none; }
+        .footer-section li { margin-bottom: 0.75rem; }
+        .footer-section a { color: var(--gris-texte); text-decoration: none; transition: color 0.3s ease; }
+        .footer-section a:hover { color: var(--teal-light); }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p { color: var(--gris-texte); font-size: 0.9rem; }
+        .footer-legal { display: flex; gap: 2rem; }
+        .footer-legal a { color: var(--gris-texte); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
+        .footer-legal a:hover { color: var(--teal-light); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .collections-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .about-image { order: -1; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--noir-profond);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; justify-content: center; }
+            .collections-grid { grid-template-columns: 1fr; }
+            .about-stats { grid-template-columns: 1fr; }
+            .books-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-brand { max-width: 100%; }
+            .footer-logo { justify-content: center; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-legal { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <img src="images/logo-ava.png" alt="Édition AVA" class="logo-img">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#catalogue">Catalogue</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="hero-bg"></div>
+        <div class="stars"></div>
+        <div class="hero-content">
+            <img src="images/logo-ava.png" alt="Édition AVA" class="hero-logo">
+            <span class="hero-badge">Éditeur indépendant</span>
+            <h1>Explorez des <span class="highlight">univers</span> qui défient l'imagination</h1>
+            <p class="hero-subtitle">Science-fiction, fantasy, thriller, roman — Édition AVA vous invite à voyager au-delà des frontières du réel.</p>
+            <div class="hero-cta">
+                <a href="#catalogue" class="btn btn-primary">
+                    <i class="fas fa-book-open"></i> Découvrir le catalogue
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fas fa-paper-plane"></i> Soumettre un manuscrit
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="collections" id="collections">
+        <div class="section-header">
+            <span class="section-tag">Nos univers</span>
+            <h2 class="section-title">Les Collections AVA</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Quatre collections distinctes, chacune avec son identité propre</p>
+        </div>
+        <div class="collections-grid">
+            <div class="collection-card sf" onclick="filterBooks('sf')">
+                <div class="collection-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Science-Fiction</h3>
+                <p>Dystopies, space opera, anticipation. Les futurs possibles qui nous fascinent.</p>
+                <span class="collection-count">10 titres</span>
+            </div>
+            <div class="collection-card fantasy" onclick="filterBooks('fantasy')">
+                <div class="collection-icon"><i class="fas fa-dragon"></i></div>
+                <h3>Fantasy</h3>
+                <p>Mondes enchantés, magie ancienne, quêtes épiques.</p>
+                <span class="collection-count">Bientôt</span>
+            </div>
+            <div class="collection-card thriller" onclick="filterBooks('thriller')">
+                <div class="collection-icon"><i class="fas fa-skull"></i></div>
+                <h3>Thriller</h3>
+                <p>Suspense haletant, mystères psychologiques.</p>
+                <span class="collection-count">1 titre</span>
+            </div>
+            <div class="collection-card roman" onclick="filterBooks('roman')">
+                <div class="collection-icon"><i class="fas fa-feather-alt"></i></div>
+                <h3>Roman</h3>
+                <p>Récits contemporains, drames humains.</p>
+                <span class="collection-count">1 titre</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalogue" id="catalogue">
+        <div class="section-header">
+            <span class="section-tag">Notre catalogue</span>
+            <h2 class="section-title">Des histoires qui marquent</h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="all">Tous</button>
+            <button class="tab-btn" data-category="sf">Science-Fiction</button>
+            <button class="tab-btn" data-category="thriller">Thriller</button>
+            <button class="tab-btn" data-category="fantasy">Fantasy</button>
+            <button class="tab-btn" data-category="roman">Roman</button>
+        </div>
+
+        <div class="books-grid">
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <img src="images/status-vivant.png" alt="Status: Vivant">
+                    <span class="book-category-badge sf">Science-Fiction</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">Status: Vivant</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">Dans un monde où l'existence est validée par une administration omnisciente, un corps sous un drap attend son verdict. Une dystopie bureaucratique glaçante.</p>
+                    <div class="book-footer">
+                        <span class="book-price">18,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <img src="images/cartographes-reel.png" alt="Les Cartographes du Réel">
+                    <span class="book-category-badge sf">Science-Fiction</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">Les Cartographes du Réel</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">"La stabilité, c'est la liberté." Dans une ville où la réalité est cartographiée, des arpenteurs tracent les contours de ce qui est permis d'exister.</p>
+                    <div class="book-footer">
+                        <span class="book-price">19,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <img src="images/cite-clones.png" alt="La Cité des Clones Refusés">
+                    <span class="book-category-badge sf">Science-Fiction</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">La Cité des Clones Refusés</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">Dans le Dôme d'Azura, le Tri annuel détermine qui mérite d'exister. Dans cette société, le "presque" est déjà un crime.</p>
+                    <div class="book-footer">
+                        <span class="book-price">17,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <img src="images/archives-interdites.png" alt="Les Archives Interdites de la Terre">
+                    <span class="book-category-badge sf">Science-Fiction</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">Les Archives Interdites de la Terre</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">La Terre est scellée, protégée. "LA VÉRITÉ AUTORISÉE GARANTIT LA PAIX" — mais l'image projetée est trop parfaite.</p>
+                    <div class="book-footer">
+                        <span class="book-price">18,50 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <img src="images/ville-neuf-realites.png" alt="La Ville aux Neuf Réalités">
+                    <span class="book-category-badge sf">Science-Fiction</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">La Ville aux Neuf Réalités</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">Lina Vassor est technicienne de cohérence. Son travail : maintenir la stabilité entre les réalités. Ce matin, quelque chose a basculé.</p>
+                    <div class="book-footer">
+                        <span class="book-price">19,50 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <div class="book-placeholder sf"><i class="fas fa-star"></i><span>Couverture à venir</span></div>
+                    <span class="book-category-badge sf">SF Philosophique</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">L'Écho du Stellaire - Tome 1</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">Le Mensonge Héréditaire. Une saga philosophique explorant les échos d'un passé stellaire.</p>
+                    <div class="book-footer">
+                        <span class="book-price">21,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="thriller">
+                <div class="book-image">
+                    <img src="images/voleurs-reves.png" alt="Les Voleurs de Rêves">
+                    <span class="book-category-badge thriller">Thriller Onirique</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">Les Voleurs de Rêves</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">Le tracé cérébral déroule ses ondes delta — ce territoire où conscient et inconscient se rencontrent. Quelqu'un vole dans les rêves.</p>
+                    <div class="book-footer">
+                        <span class="book-price">16,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <div class="book-placeholder sf"><i class="fas fa-link"></i><span>Couverture à venir</span></div>
+                    <span class="book-category-badge sf">Science-Fiction</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">L'Âge de la Servitude Volontaire Numérique</h3>
+                    <p class="book-author">par Lirae Somnel</p>
+                    <p class="book-description">Chroniques d'une civilisation disparue. "Nous avons les moyens de savoir et plus les moyens d'agir."</p>
+                    <div class="book-footer">
+                        <span class="book-price">18,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <img src="images/sacramentum.png" alt="Sacramentum">
+                    <span class="book-category-badge sf">Space Opera</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">Sacramentum</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">Dans le Dôme des Trajectoires, une messe de lancement se prépare. Le Sacramentum attend.</p>
+                    <div class="book-footer">
+                        <span class="book-price">22,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <img src="images/egapole-sous-dome.png" alt="Égapole sous Dôme">
+                    <span class="book-category-badge sf">Science-Fiction</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">Égapole sous Dôme - La Faille</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">Une ligne rouge traverse l'écran. "UNE MÉMOIRE CLAIRE POUR UNE SOCIÉTÉ STABLE" — mais certaines mémoires résistent.</p>
+                    <div class="book-footer">
+                        <span class="book-price">19,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <div class="book-placeholder sf"><i class="fas fa-eye"></i><span>Couverture à venir</span></div>
+                    <span class="book-category-badge sf">Science-Fiction</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">Sujet 47-92</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">Un flash chirurgical. Sur le badge : MINISTÈRE DE L'INTÉGRITÉ COGNITIVE. Un réveil brutal dans un monde de contrôle mental.</p>
+                    <div class="book-footer">
+                        <span class="book-price">17,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="sf">
+                <div class="book-image">
+                    <img src="images/protocole-orphee.png" alt="Le Protocole Orphée">
+                    <span class="book-category-badge sf">Science-Fiction</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">Le Protocole Orphée</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">Un esprit qui se fragmente, des souvenirs qui s'effacent pixel par pixel. Quand la mémoire devient le dernier champ de bataille.</p>
+                    <div class="book-footer">
+                        <span class="book-price">18,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="roman">
+                <div class="book-image">
+                    <div class="book-placeholder roman"><i class="fas fa-door-open"></i><span>Couverture à venir</span></div>
+                    <span class="book-category-badge roman">Roman</span>
+                </div>
+                <div class="book-info">
+                    <h3 class="book-title">L'Éveil</h3>
+                    <p class="book-author">par Auctan Antan</p>
+                    <p class="book-description">À Brooklyn, une porte apparaît. Une porte qui ne devrait pas être là. L'univers de Léo bascule.</p>
+                    <div class="book-footer">
+                        <span class="book-price">16,90 €</span>
+                        <div class="book-links">
+                            <a href="#" class="book-link" title="Amazon"><i class="fab fa-amazon"></i></a>
+                            <a href="#" class="book-link" title="Fnac"><i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="apropos">
+        <div class="section-header">
+            <span class="section-tag">Notre histoire</span>
+            <h2 class="section-title">Une passion pour les mondes imaginaires</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-content">
+                <p>Édition AVA est née d'une conviction : les meilleurs récits de science-fiction, de fantasy et de thriller sont ceux qui osent questionner notre réalité. Depuis notre création, nous accompagnons des auteurs visionnaires.</p>
+                <p>Installée au cœur de Puttelange-aux-Lacs, notre maison d'édition indépendante cultive une approche artisanale. Chaque manuscrit est lu avec attention, chaque auteur est accompagné dans son parcours créatif.</p>
+                <p>Notre catalogue explore les thèmes qui nous passionnent : l'intelligence artificielle, les sociétés dystopiques, les voyages dans l'espace, et ces futurs possibles qui nous fascinent.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">13+</div>
+                        <div class="stat-label">Titres</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Collections</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Indépendant</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="about-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&h=600&fit=crop" alt="Bibliothèque">
+                </div>
+                <div class="floating-badge"><i class="fas fa-award"></i> Éditeur engagé</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <span class="section-tag">Contact</span>
+            <h2 class="section-title">Échangeons</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Rencontrons-nous</h3>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-details">
+                        <h4>Adresse</h4>
+                        <p>6 rue Wilson<br>57510 Puttelange-aux-Lacs</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <a href="mailto:contact@edition-ava.fr">contact@edition-ava.fr</a>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nom</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Sujet</label>
+                        <select id="subject">
+                            <option value="info">Demande d'information</option>
+                            <option value="manuscrit">Soumettre un manuscrit</option>
+                            <option value="presse">Contact presse</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Envoyer</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="images/logo-ava.png" alt="Édition AVA">
+                </div>
+                <p>Maison d'édition indépendante spécialisée en science-fiction, fantasy et thriller.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#collections">Collections</a></li>
+                    <li><a href="#catalogue">Catalogue</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="#" onclick="filterBooks('sf')">Science-Fiction</a></li>
+                    <li><a href="#" onclick="filterBooks('fantasy')">Fantasy</a></li>
+                    <li><a href="#" onclick="filterBooks('thriller')">Thriller</a></li>
+                    <li><a href="#" onclick="filterBooks('roman')">Roman</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Ressources</h4>
+                <ul>
+                    <li><a href="#contact">Manuscrits</a></li>
+                    <li><a href="#">Presse</a></li>
+                    <li><a href="#">Newsletter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Édition AVA. Tous droits réservés.</p>
+            <div class="footer-legal">
+                <a href="#">Mentions légales</a>
+                <a href="#">Confidentialité</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const bookCards = document.querySelectorAll('.book-card');
+
+        function filterBooks(category) {
+            tabBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === category) btn.classList.add('active');
+            });
+            bookCards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => card.style.display = 'none', 300);
+                }
+            });
+            document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => filterBooks(btn.dataset.category));
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre message !');
+            this.reset();
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        bookCards.forEach((card, i) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.6s ease ${i * 0.1}s`;
+            observer.observe(card);
+        });
+
+        document.querySelectorAll('.collection-card').forEach((card, i) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.6s ease ${i * 0.15}s`;
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
